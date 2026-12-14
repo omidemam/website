@@ -37,12 +37,13 @@ website/
 │   └── js/main.js                  Mobile menu, click-to-enlarge photos, Cite copy buttons
 ├── images/                         Full-size images (shown when a picture is clicked)
 │   ├── thumbs/                     Smaller copies shown on the pages (faster loading)
-│   ├── icon-*.png                  Site icons (generated, see tools/icon)
+│   ├── icon-*.png                  Site icons (exported from favicon.svg, see tools/icon)
 │   └── og-card.jpg                 Link-preview card (generated, see tools/og-card)
 ├── tools/
-│   ├── icon/                       Code that designs and exports the site icon
+│   ├── icon/                       Exports the icon sizes from favicon.svg
 │   └── og-card/                    Code that designs and exports the link-preview card
-├── favicon.ico                     Browser-tab icon (generated, see tools/icon)
+├── favicon.svg                     Site icon, vector master (modern browsers use it directly)
+├── favicon.ico                     Icon for older browsers / Google (exported from favicon.svg)
 ├── site.webmanifest                Icon info for Android / Google
 ├── sitemap.xml                     List of pages for search engines
 ├── robots.txt                      Tells search engines they may index the site
