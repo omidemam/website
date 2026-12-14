@@ -23,20 +23,29 @@ For step-by-step instructions on editing, publishing, the domain settings, and f
 website/
 ├── index.html                      Home page
 ├── projects-and-publications/
-│   └── index.html                  Research & Publications page
+│   └── index.html                  Research & Publications page (papers, Cite boxes, projects)
 ├── cv/
 │   ├── index.html                  CV page
 │   └── Omid_E_CV.pdf               The CV itself (replace to update)
 ├── gallery/
-│   └── index.html                  Gallery page
+│   └── index.html                  Gallery page (grouped by event)
 ├── home/index.html                 Redirect: old Google Sites link /home  → /
 ├── media/index.html                Redirect: old Google Sites link /media → /#news
 ├── 404.html                        "Page not found" page
 ├── assets/
-│   ├── css/style.css               All styling (colors and fonts at the top)
-│   └── js/main.js                  Mobile menu + click-to-enlarge photo viewer
+│   ├── css/style.css               All styling, incl. dark mode (colors and fonts at the top)
+│   └── js/main.js                  Mobile menu, click-to-enlarge photos, Cite copy buttons
 ├── images/                         Full-size images (shown when a picture is clicked)
-│   └── thumbs/                     Smaller copies shown on the pages (faster loading)
+│   ├── thumbs/                     Smaller copies shown on the pages (faster loading)
+│   ├── icon-*.png                  Site icons (generated, see tools/icon)
+│   └── og-card.jpg                 Link-preview card (generated, see tools/og-card)
+├── tools/
+│   ├── icon/                       Code that designs and exports the site icon
+│   └── og-card/                    Code that designs and exports the link-preview card
+├── favicon.ico                     Browser-tab icon (generated, see tools/icon)
+├── site.webmanifest                Icon info for Android / Google
+├── sitemap.xml                     List of pages for search engines
+├── robots.txt                      Tells search engines they may index the site
 ├── CNAME                           Custom domain for GitHub Pages; do not delete
 ├── .nojekyll                       Tells GitHub Pages to publish files as they are
 ├── README.md                       This file
