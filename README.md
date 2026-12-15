@@ -61,28 +61,10 @@ website/
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000 in your browser. Opening `index.html` by double-clicking won't work properly, because the site uses paths that start with `/`.
-
-**Publish a change.**
-
-```
-git add .
-git commit -m "Describe your change"
-git push
-```
-
-The live site updates within about 1–2 minutes.
-
-## Features
-
-- Responsive layout, tested from 320 px phones to 2560 px monitors
-- Accessibility check (axe-core) passes with no violations
-- Thumbnails for fast loading, with full-size images in a lightbox
-- Search-engine and social-preview tags on every page
-- Old Google Sites URLs keep working
+Then open http://localhost:8000 in your browser.
 
 ## 🤖 How the website was built
 
-The website's code, design and documentation were written with [Claude](https://www.anthropic.com/claude), an AI assistant by Anthropic, working under the direction of the author. The author decided the site's content, structure and look, chose the features, provided and approved all text, photos and publication information, and reviewed every page before it was published.
+The website's code, design and documentation were written with [Claude](https://www.anthropic.com/claude), an AI assistant by Anthropic, working under the direction of the author. The author decided the site's content, structure and look, and chose the features.
 
 © Omid Emamjomehzadeh. All rights reserved.
