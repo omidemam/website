@@ -2,6 +2,14 @@
    omidemam.com — site styles
    Colors and fonts are set in :root below; change them there.
    ========================================================== */
+/* Self-hosted fonts (Inter and Source Serif 4, SIL Open Font License; see assets/fonts/) */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter-400.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/inter-500.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/inter-600.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/inter-700.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/source-serif-4-500.woff2) format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url(/assets/fonts/source-serif-4-600.woff2) format("woff2"); }
+
 :root {
   --ink: #14212b;
   --ink-soft: #46555f;
@@ -267,7 +275,7 @@ p a:hover, .contact a:hover { text-decoration-color: currentColor; }
 .cite-label { font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
 .copy-btn { font: 600 .8rem var(--sans); color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .copy-btn:hover { border-color: var(--accent); }
-.cite pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: .85rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.cite pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .85rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
 
 /* ---------- Dark mode (follows the visitor's system setting) ---------- */
 @media (prefers-color-scheme: dark) {

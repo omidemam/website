@@ -24,7 +24,7 @@ This guide explains how the website works, how to edit it, how it is published, 
 - **Shared parts are copied on every page.** The header menu, the footer, and the social icons appear in each HTML file. To change one of them (say, a new LinkedIn URL), change it in **every** HTML file. Searching all files in VS Code (`Ctrl+Shift+F`) makes this quick.
 - **Styling** for the whole site is in `assets/css/style.css`.
 - **Behavior** is in `assets/js/main.js`. It's only two small features: the phone menu button and the photo viewer that opens when you click an image.
-- **Fonts** (Inter and Source Serif 4) load from Google Fonts. If they fail to load, the browser falls back to similar system fonts.
+- **Fonts** (Inter and Source Serif 4) are stored in the site itself, in `assets/fonts/` (free fonts under the SIL Open Font License; license files included). No external font service is used.
 - **Hosting:** GitHub Pages publishes the `main` branch of `github.com/omidemam/website`. The `CNAME` file tells it to serve the site on `www.omidemam.com`.
 
 ---
@@ -181,9 +181,10 @@ Each picture exists twice:
 | Folder | Used for | Recommended size |
 |---|---|---|
 | `images/` | Full view when someone clicks the image | Longest side ≤ 1600 px, JPG, quality ~80 |
-| `images/thumbs/` | What the page shows (fast loading) | Longest side ≤ 800 px (headshot 600 px), JPG, quality ~75–80 |
+| `images/thumbs/` | What the page shows on large/high-resolution screens | Longest side ≤ 800 px, JPG, quality ~75–80 |
+| `images/thumbs/sm/` | What the page shows on phones and normal screens | 400 px wide (headshot 520 px), JPG, quality ~80 |
 
-Both copies must have the **same file name**.
+All copies must have the **same file name**. Pages list the small and medium versions in each image's `srcset`, so browsers download only the size they need. If you skip `srcset` in a new image, it still works; it just loads the 800 px version.
 
 **Ways to resize:**
 
@@ -197,7 +198,8 @@ src = r"C:\path\to\original.jpg"   # your original photo
 name = "gallery-my-event-2026.jpg"  # file name to use on the site
 im = Image.open(src).convert("RGB")
 big = im.copy(); big.thumbnail((1600, 1600)); big.save(f"images/{name}", quality=82, progressive=True)
-small = im.copy(); small.thumbnail((800, 800)); small.save(f"images/thumbs/{name}", quality=78, progressive=True)
+mid = im.copy(); mid.thumbnail((800, 800)); mid.save(f"images/thumbs/{name}", quality=78, progressive=True)
+small = im.copy(); small.thumbnail((400, 10000)); small.save(f"images/thumbs/sm/{name}", quality=80, progressive=True)
 ```
 
 **Naming:** use lowercase letters, numbers and hyphens only, with no spaces (for example `gallery-agu26-poster.jpg`). Web servers treat `Photo.JPG` and `photo.jpg` as different files.

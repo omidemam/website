@@ -34,9 +34,11 @@ website/
 ├── 404.html                        "Page not found" page
 ├── assets/
 │   ├── css/style.css               All styling, incl. dark mode (colors and fonts at the top)
+│   ├── fonts/                      Self-hosted fonts (Inter, Source Serif 4) and their licenses
 │   └── js/main.js                  Mobile menu, click-to-enlarge photos, Cite copy buttons
 ├── images/                         Full-size images (shown when a picture is clicked)
-│   ├── thumbs/                     Smaller copies shown on the pages (faster loading)
+│   ├── thumbs/                     800 px copies shown on large screens
+│   │   └── sm/                     400 px copies shown on phones and normal screens
 │   ├── icon-*.png                  Site icons (exported from favicon.svg, see tools/icon)
 │   └── og-card.jpg                 Link-preview card (generated, see tools/og-card)
 ├── tools/
