@@ -3,6 +3,7 @@
   Link-preview card for omidemam.com (images/og-card.jpg, 1200 x 630).
   Shown by LinkedIn, Slack, WhatsApp, X, etc. when someone shares the site.
   Edit the text or colors here, then run generate_og_card.py to export it.
+  Layout: name, position, website, layered water waves, site icon in the bottom-right corner.
 -->
 <html lang="en"><head><meta charset="utf-8"><title>omidemam.com link-preview card</title><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,18 +20,42 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:50px;lin
 .chips{display:flex;flex-wrap:wrap;gap:11px 9px}
 .chips span{font-size:18.5px;font-weight:500;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);white-space:nowrap}
 .url{margin-top:auto;font-weight:600;font-size:21px;color:#a9e0f1}
-svg{position:absolute;right:0;bottom:0;opacity:.13;z-index:0}
+
+.txt{justify-content:center;padding:0 60px 40px 64px;gap:0}
+.mark{position:absolute;right:40px;bottom:36px;z-index:2}
+h1{font-size:56px;white-space:nowrap}
+.role{font-size:27px;margin-top:20px;color:#d7ecf3}
+.rule{margin:30px 0 26px}
+.url{margin-top:0;font-size:24px}
+.waves{position:absolute;right:0;bottom:0;z-index:0}.mark svg{display:block;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 </style></head><body>
 <div class="photo"></div>
-<div class="txt">
-<h1>Omid Emamjomehzadeh</h1>
+<div class="txt"><h1>Omid Emamjomehzadeh</h1>
 <div class="role">Ph.D. Candidate, Hydrologic Systems Group<br>NYU Tandon School of Engineering</div>
 <div class="rule"></div>
-<div class="lbl">RESEARCH INTERESTS</div>
-<div class="chips">
-<span>Flood risk &amp; resilience</span><span>Real-time flood warning systems</span><span>Extreme precipitation &amp; hydrology</span><span>Risk in built &amp; natural environments</span><span>Socio-hydrological systems</span><span>Decision-making under uncertainty</span><span>Water–energy–food nexus</span><span>Uncertainty quantification</span><span>Bayesian statistics</span><span>Deep learning</span><span>Reinforcement learning</span><span>Geospatial &amp; remote sensing</span>
+<div class="url">omidemam.com</div></div><svg class="waves" width="800" height="250" viewBox="0 0 800 250" preserveAspectRatio="none">
+<path d="M0 120 C120 70 230 150 380 105 S640 55 800 100 V250 H0Z" fill="#ffffff" opacity=".06"/>
+<path d="M0 160 C140 115 260 190 420 150 S660 110 800 145 V250 H0Z" fill="#ffffff" opacity=".08"/>
+<path d="M0 200 C150 165 280 230 440 195 S670 165 800 190 V250 H0Z" fill="#ffffff" opacity=".11"/>
+</svg><div class="mark"><svg width="64" height="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!--
+  omidemam.com site icon (vector master): "submerged serif Œ".
+  The Œ is Source Serif 4 Bold converted to an outline, so it needs no font.
+  Edit colors here (stop-color, fill), then run tools/icon/generate_icons.py to export
+  favicon.ico and images/icon-*.png from this file.
+-->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f6f8f"/><stop offset="1" stop-color="#05293a"/></linearGradient>
+<clipPath id="tile"><rect width="64" height="64" rx="15"/></clipPath>
+<clipPath id="under"><path d="M0 41 C8 37 15 44.5 23 40.5 S37 36.5 45 40.5 S57 44.5 64 40.5 V64 H0Z"/></clipPath>
+<path id="oe" d="M19.8 32.7Q19.8 35.48 20.34 37.78Q20.88 40.08 21.94 41.76Q22.99 43.45 24.59 44.35Q26.19 45.25 28.3 45.25Q29.88 45.25 31.07 44.96Q32.27 44.66 33.39 44.08V47.37Q32.31 47.73 30.85 47.97Q29.39 48.22 27.45 48.22Q24.16 48.22 21.29 47.27Q18.41 46.33 16.22 44.42Q14.04 42.51 12.78 39.6Q11.52 36.7 11.52 32.78Q11.52 28.82 12.78 25.9Q14.04 22.98 16.22 21.06Q18.41 19.15 21.29 18.18Q24.16 17.21 27.45 17.21Q29.29 17.21 30.78 17.44Q32.27 17.67 33.39 18.03V21.31Q32.27 20.77 31.07 20.48Q29.88 20.19 28.3 20.19Q26.19 20.19 24.59 21.09Q22.99 21.98 21.94 23.63Q20.88 25.27 20.34 27.56Q19.8 29.86 19.8 32.7ZM30.38 47.5Q30.42 45.25 30.42 43Q30.42 40.75 30.42 38.39Q30.42 36.02 30.42 33.59V31.48Q30.42 29.19 30.42 26.94Q30.42 24.69 30.42 22.41Q30.42 20.14 30.38 17.94H38.3Q38.3 20.14 38.27 22.39Q38.25 24.64 38.25 26.91Q38.25 29.19 38.25 31.48V33.51Q38.25 35.98 38.25 38.32Q38.25 40.66 38.27 42.93Q38.3 45.2 38.3 47.5ZM43.38 37.2 42.48 32.83V31.7L43.38 27.48H46.35V37.2ZM34.25 33.82V30.85H44.37V33.82ZM47.07 25.72 45.77 20.82H34.74V17.94H50.35L50.71 25.72ZM47.97 39.49H51.62L51.26 47.5H34.74V44.62H46.66Z"/>
+</defs>
+<g clip-path="url(#tile)">
+<rect width="64" height="64" fill="url(#bg)"/>
+<path d="M0 41 C8 37 15 44.5 23 40.5 S37 36.5 45 40.5 S57 44.5 64 40.5 V64 H0Z" fill="#0d7aa0" opacity=".55"/>
+<use href="#oe" fill="#ffffff"/>
+<g clip-path="url(#under)"><use href="#oe" fill="#9be6f7"/></g>
+</g>
+</svg>
 </div>
-<div class="url">omidemam.com</div>
-</div>
-<svg width="800" height="120" viewBox="0 0 800 120"><path d="M0 90 C130 50 240 115 390 75 S660 35 800 65 V120 H0Z" fill="#fff"/></svg>
 </body></html>
