@@ -313,7 +313,8 @@ p a:hover, .contact a:hover { text-decoration-color: currentColor; }
 .event .gallery figure { border-radius: var(--radius); }
 
 /* ---------- Logo in header ---------- */
-.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.brand img.brand-mark { display: inline-block; }
 .brand-mark { width: 30px; height: 30px; flex: none; }
 
 /* ---------- Title line under the name (home) ---------- */
@@ -363,3 +364,8 @@ p a:hover, .contact a:hover { text-decoration-color: currentColor; }
 .gallery.singles figcaption strong { font-family: var(--serif); font-size: 1.1rem; margin-bottom: 2px; }
 @media (max-width: 560px) { .gallery.singles figcaption { padding: 8px 10px; font-size: .8rem; } .gallery.singles figcaption strong { font-size: .95rem; } }
 @media (max-width: 560px) { .gallery.n3 { grid-template-columns: repeat(3, 1fr); gap: 8px; } .gallery.n3 .ph { aspect-ratio: 3 / 4; } }
+@media (max-width: 380px) {
+  .site-header .container { padding: 0 16px; }
+  .brand { font-size: 1.05rem; gap: 8px; }
+  .brand-mark { width: 26px; height: 26px; }
+}
