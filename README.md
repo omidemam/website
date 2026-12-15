@@ -53,16 +53,6 @@ website/
 └── DOCUMENTATION.md                Full guide
 ```
 
-## Quick start
-
-**Preview locally.** Open a terminal in this folder and run:
-
-```
-python -m http.server 8000
-```
-
-Then open http://localhost:8000 in your browser.
-
 ## 🤖 How the website was built
 
 The website's code, design and documentation were written with [Claude](https://www.anthropic.com/claude), an AI assistant by Anthropic, working under the direction of the author. The author decided the site's content, structure and look, and chose the features.
