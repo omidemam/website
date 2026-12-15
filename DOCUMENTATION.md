@@ -68,7 +68,15 @@ git push
 
 ### 5.1 Update the CV
 
-Replace `cv/Omid_E_CV.pdf` with your new PDF, **keeping exactly the same file name**, then publish. Nothing else needs to change.
+Replace `cv/Omid_E_CV.pdf` with your new PDF, **keeping exactly the same file name**.
+
+Phones can't show a PDF inside a page, so on phones the CV page shows a picture of the CV's first page (`images/cv-preview.jpg`) with an "Open full CV" button. Refresh that picture after replacing the PDF by running this in the website folder (first time only: `pip install pymupdf pillow`):
+
+```
+python tools/cv-preview/make_cv_preview.py
+```
+
+Then publish.
 
 ### 5.2 Add a publication
 
@@ -107,30 +115,41 @@ In `projects-and-publications/index.html`, under the "Projects" heading, copy th
   <div class="body">
     <div class="eyebrow">Method 1 · Method 2 · Tool</div>
     <h3>PROJECT TITLE</h3>
-    <p>One or two sentences describing the project.</p>
-    <ul><li>Key point 1</li><li>Key point 2</li></ul>
+    <p class="summary">One sentence (about 20 words) describing the project.</p>
+    <details class="more"><summary>Read more</summary><div class="more-body">
+      <p>Longer description.</p>
+      <ul><li>Key point 1</li><li>Key point 2</li></ul>
+    </div></details>
     <div class="links"><a href="https://github.com/omidemam/REPO" target="_blank" rel="noopener">Code</a></div>
   </div>
 </article>
 ```
 
-The image (`<div class="thumb">...</div>`) and the bullet list (`<ul>...</ul>`) are optional.
+Keep the summary short so all cards line up; longer text goes under "Read more". Every card should have a picture. If a project has no figure, use a simple drawing like `images/proj-nyc-aqi.svg` (the air-quality card), with `class="thumb art"`, `alt=""` and no `data-full`.
 
 ### 5.4 Add gallery photos
 
-The gallery is grouped by event, newest at the top. Each event is one `<section class="event">` in `gallery/index.html`.
+The gallery is grouped by event, **newest at the top**. An event with two or more photos gets its own heading. Two neighboring events that have only one photo each share a row, with the event name under each photo, so no row is half empty.
 
-**Add a photo to an existing event:** inside that event's `<div class="gallery">`, add:
+**Add a photo to an existing event:** inside that event's `<div class="gallery n2">` (the number is how many photos it has; update it, using `n3` for three or more), add:
 
 ```html
 <figure><div class="ph"><img src="/images/thumbs/gallery-NAME.jpg" data-full="/images/gallery-NAME.jpg" alt="SHORT DESCRIPTION" loading="lazy" data-caption="EVENT TITLE — PLACE · DATE"></div></figure>
 ```
 
-**Add a new event:** paste this block at the top of the list (right after `<div class="container" style="padding-top:32px">`) so the newest event comes first:
+**Add a new event with several photos:** paste this block at the top of the list (right after `<div class="container" style="padding-top:32px">`):
 
 ```html
-<section class="event"><div class="event-head"><h2>EVENT TITLE</h2><span class="meta">PLACE &middot; MONTH YEAR</span></div><div class="gallery">
-  <figure><div class="ph"><img src="/images/thumbs/gallery-NAME.jpg" data-full="/images/gallery-NAME.jpg" alt="SHORT DESCRIPTION" loading="lazy" data-caption="EVENT TITLE — PLACE · DATE"></div></figure>
+<section class="event"><div class="event-head"><h2>EVENT TITLE</h2><span class="meta">PLACE &middot; MONTH YEAR</span></div><div class="gallery n2">
+  <figure>...one line per photo, as above...</figure>
+</div></section>
+```
+
+**Add a new event with one photo:** paste this at the top; it makes a row of one or two captioned photos (put a second single-photo event in the same row if you have one):
+
+```html
+<section class="event"><div class="gallery singles n2">
+  <figure><div class="ph"><img src="/images/thumbs/gallery-NAME.jpg" data-full="/images/gallery-NAME.jpg" alt="SHORT DESCRIPTION" loading="lazy" data-caption="EVENT TITLE — PLACE · DATE"></div><figcaption><strong>EVENT TITLE</strong>PLACE &middot; DATE</figcaption></figure>
 </div></section>
 ```
 
@@ -367,5 +386,7 @@ The icon (the serif Œ with a waterline) has a vector master, `favicon.svg` in t
 
 - `favicon.ico` for Safari, older browsers and Google
 - `images/icon-16/32.png` for browser tabs, `images/icon-180.png` for the Apple home screen, and `images/icon-192/512.png` for Android and Google (listed in `site.webmanifest`)
+
+The same `favicon.svg` is also the small logo next to your name at the top of every page, so changing it updates both.
 
 To change the icon, edit the colors in `favicon.svg` and run `python tools/icon/generate_icons.py` (see `tools/icon/README.md`). Browsers cache icons, so check changes in a private window.

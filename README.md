@@ -39,9 +39,11 @@ website/
 ├── images/                         Full-size images (shown when a picture is clicked)
 │   ├── thumbs/                     800 px copies shown on large screens
 │   │   └── sm/                     400 px copies shown on phones and normal screens
+│   ├── cv-preview.jpg              Picture of the CV's first page, shown on phones (see tools/cv-preview)
 │   ├── icon-*.png                  Site icons (exported from favicon.svg, see tools/icon)
 │   └── og-card.jpg                 Link-preview card (generated, see tools/og-card)
 ├── tools/
+│   ├── cv-preview/                 Makes images/cv-preview.jpg from the CV PDF
 │   ├── icon/                       Exports the icon sizes from favicon.svg
 │   └── og-card/                    Code that designs and exports the link-preview card
 ├── favicon.svg                     Site icon, vector master (modern browsers use it directly)
